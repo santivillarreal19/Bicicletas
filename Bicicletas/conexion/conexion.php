@@ -1,10 +1,12 @@
 <?php
 
-$s = "localhost";
-$u = "root";
-$c = "";
-$db = "bicicletas";
+$s = getenv("HOST_DB");
+$u = getenv("HOST_USER");
+$c = getenv("HOST_PASS");
+$db = getenv("HOST_NAME_DB");
+$port = getenv("HOST_PORT");
 
-$conn = mysqli_connect($s,$u,$c,$db) or die("ERROR EN LA CONEXION");
+$conn = new mysqli($s,$u,$c,$db,$port) or die("ERROR EN LA CONEXION");
+
 
 ?>
